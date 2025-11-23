@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>کارت ویزیت سبز – پروفایل مهندس عمران</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-light: #f3fbf6;
+    --card-bg: #ffffff;
+    --accent: #0b6b33;
+    --muted: #6b7280;
+    --glass: rgba(255,255,255,0.6);
+  }
+  [data-theme="dark"]{
+    --bg-light: #0b0f10;
+    --card-bg: #0f1720;
+    --accent: #39d98a;
+    --muted: #9ca3af;
+    --glass: rgba(255,255,255,0.04);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;}
+  body{
+    font-family: 'Vazirmatn', sans-serif;
+    margin:0;
+    background: linear-gradient(135deg,var(--bg-light), #fff);
+    padding:24px;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    transition:background .35s ease;
+  }
+  .wrap{max-width:1100px;margin:0 auto}
+
+  .card{
+    display:grid;
+    grid-template-columns: 360px 1fr;
+    gap:28px;
+    background:linear-gradient(180deg,var(--card-bg),var(--glass));
+    border-radius:18px;
+    padding:22px;
+    box-shadow:0 18px 40px rgba(7,20,12,0.12);
+    align-items:start;
+    transition:all .35s ease;
+  }
+  /* responsive */
+  @media (max-width:900px){
+    .card{grid-template-columns:1fr;}
+  }
+
+  /* left column (profile card) */
+  .profile{
+    padding:18px;
+    border-radius:12px;
+    background:linear-gradient(180deg,rgba(11,111,54,0.06), rgba(11,111,54,0.02));
+    text-align:center;
+  }
+  .logo{
+    width:86px;height:86px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:24px;color:var(--card-bg);background:var(--accent);
+  }
+  h1.name{margin:12px 0 4px;font-size:20px;color:var(--accent)}
+  p.role{margin:0;color:var(--muted);font-size:14px}
+
+  .qr{margin:18px 0}
+  .qr img{width:180px;height:180px;border-radius:12px;border:6px solid rgba(255,255,255,0.06)}
+
+  .contact-buttons{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;padding:10px 12px;border-radius:10px;font-weight:600;text-decoration:none;color:#fff;
+    box-shadow:0 6px 18px rgba(11,107,51,0.18);
+  }
+  .btn.phone{background:linear-gradient(90deg,#0b6b33,#087c45)}
+  .btn.whatsapp{background:linear-gradient(90deg,#19cc6b,#12a44f)}
+  .btn.instagram{background:linear-gradient(90deg,#8a3ab9,#e1306c)}
+  .btn.copy{background:linear-gradient(90deg,#0b6b33,#0f7a4a);color:#fff}
+
+  .meta{display:flex;gap:10px;justify-content:center;margin-top:12px;color:var(--muted);font-size:13px}
+
+  /* right column (details) */
+  .details{padding:6px 2px}
+  .headline{display:flex;justify-content:space-between;align-items:center}
+  .headline h2{margin:0;color:var(--accent);font-size:18px}
+  .theme-toggle{display:flex;gap:8px;align-items:center}
+  .badge{background:linear-gradient(90deg,#e6f6ea,#d5efe0);padding:6px 10px;border-radius:999px;font-weight:600;color:var(--accent);font-size:13px}
+
+  .about{margin-top:14px;color:var(--muted);line-height:1.9}
+
+  .features{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+  @media (max-width:560px){.features{grid-template-columns:1fr}}
+  .feature{background:linear-gradient(180deg,rgba(11,111,54,0.04),transparent);padding:12px;border-radius:10px;font-size:14px;color:var(--muted)}
+
+  .gallery{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+  .thumb{width:calc(33% - 8px);height:90px;border-radius:8px;background:#ddd;display:inline-block}
+  @media (max-width:560px){.thumb{width:calc(50% - 8px)}}
+
+  .resume{margin-top:20px;background:linear-gradient(180deg,rgba(0,0,0,0.02),transparent);padding:12px;border-radius:12px}
+  .resume h3{margin:0 0 8px 0;color:var(--accent)}
+  .resume ul{margin:0;padding-right:18px}
+  .resume li{margin-bottom:8px;color:var(--muted);font-size:14px}
+
+  .actions{display:flex;gap:10px;margin-top:18px}
+  .cta{padding:12px 18px;border-radius:12px;font-weight:700;background:var(--accent);color:#fff;text-decoration:none}
+
+  /* small animation */
+  .logo, .btn, .thumb{transition:transform .22s ease, box-shadow .22s ease}
+  .btn:hover{transform:translateY(-4px)}
+  .logo:hover{transform:rotate(-6deg) translateY(-4px)}
+
+  footer{margin-top:22px;text-align:center;color:var(--muted);font-size:13px}
+
+  /* utility */
+  .muted{color:var(--muted)}
+
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="greenCard">
+      <!-- LEFT: profile -->
+      <aside class="profile">
+        <div class="logo" aria-hidden>گ</div>
+        <h1 class="name">مهندس حمزه عباسی</h1>
+        <p class="role">مهندس عمران | ناظر، طراح سازه، مدیریت پروژه</p>
+
+        <div class="qr" id="qrContainer">
+          <!-- QR generated from contact URL -->
+          <img id="qrImg" src="https://chart.googleapis.com/chart?cht=qr&chs=220x220&chl=https%3A%2F%2Fsaeidyr.github.io%2F%23hamza-card" alt="QR کارت ویزیت سبز" />
+        </div>
+
+        <div class="contact-buttons">
+          <a class="btn phone" id="callBtn" href="tel:+989120000000">📞 تماس مستقیم</a>
+          <a class="btn whatsapp" id="waBtn" href="https://wa.me/989120000000?text=سلام+مهندس+حمزه" target="_blank" rel="noopener">💬 واتساپ</a>
+          <a class="btn instagram" id="igBtn" href="https://instagram.com/your_instagram" target="_blank" rel="noopener">📸 اینستاگرام</a>
+          <a class="btn copy" id="copyBtn" href="#">📋 کپی اطلاعات</a>
+        </div>
+
+        <div class="meta">
+          <div>سابقه: <strong>10 سال</strong></div>
+          <div>موقعیت: <span class="muted">تهران، ایران</span></div>
+        </div>
+      </aside>
+
+      <!-- RIGHT: details -->
+      <section class="details">
+        <div class="headline">
+          <h2>کارت ویزیت سبز — پروفایل مهندس عمران</h2>
+          <div class="theme-toggle">
+            <div class="badge">نسخه حرفه‌ای</div>
+            <label style="margin-left:12px;display:flex;align-items:center;gap:8px;cursor:pointer">
+              <input id="themeSwitch" type="checkbox" style="transform:scale(1.1)" />
+              <span class="muted">نمایش تاریک</span>
+            </label>
+          </div>
+        </div>
+
+        <p class="about">کارت ویزیت سبز، راهکار دیجیتال و قابل اعتماد برای مهندسان عمران است تا بدون نیاز به چاپ و در هر لحظه اطلاعات تماس، نمونه‌کارها، موقعیت پروژه و رزومه خود را به کارفرما و همکاران ارائه دهند. این کارت مخصوص فعالیت‌های میدانی و جلسات پروژه‌ها طراحی شده است.</p>
+
+        <div class="features">
+          <div class="feature">📍 نقشه و مسیریابی مستقیم به محل پروژه</div>
+          <div class="feature">📇 ذخیره سریع اطلاعات در گوشی با یک لمس</div>
+          <div class="feature">🖼️ گالری نمونه‌کار و تصاویر پروژه</div>
+          <div class="feature">🔗 اتصال به شبکه‌های اجتماعی و پیام‌رسان‌ها</div>
+        </div>
+
+        <div class="gallery" aria-hidden>
+          <div class="thumb" style="background-image:url('https://via.placeholder.com/320x180?text=پروژه+1');background-size:cover"></div>
+          <div class="thumb" style="background-image:url('https://via.placeholder.com/320x180?text=پروژه+2');background-size:cover"></div>
+          <div class="thumb" style="background-image:url('https://via.placeholder.com/320x180?text=پروژه+3');background-size:cover"></div>
+        </div>
+
+        <div class="resume">
+          <h3>رزومه خلاصه</h3>
+          <ul>
+            <li>مدیریت و نظارت پروژه‌های مسکونی و تجاری تا سقف 200 میلیارد ریال</li>
+            <li>طراحی سازه‌های فولادی و بتنی با رعایت استانداردهای ملی</li>
+            <li>توانمندی در برنامه‌ریزی و کنترل پروژه، برآورد و تهیه صورت وضعیت</li>
+          </ul>
+        </div>
+
+        <div class="actions">
+          <a class="cta" id="downloadVcard" href="#">دانلود vCard</a>
+          <a class="cta" id="shareBtn" href="#" style="background:linear-gradient(90deg,#12a44f,#0b6b33)">اشتراک‌گذاری</a>
+        </div>
+
+        <footer>
+          طراح و توسعه‌دهنده: <strong>سعید یابری</strong> — برای سفارش و تغییرات تماس بگیرید.
+        </footer>
+      </section>
+
+    </div>
+  </div>
+
+<script>
+  // theme toggle
+  const switchEl = document.getElementById('themeSwitch');
+  const root = document.documentElement;
+  // initialize from prefers-color-scheme
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  if(prefersDark) { document.documentElement.setAttribute('data-theme','dark'); switchEl.checked = true }
+
+  switchEl.addEventListener('change',()=>{
+    if(switchEl.checked) document.documentElement.setAttribute('data-theme','dark');
+    else document.documentElement.removeAttribute('data-theme');
+  });
+
+  // copy contact card (vCard) to clipboard
+  const copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', async (e)=>{
+    e.preventDefault();
+    const vcard = `BEGIN:VCARD
+VERSION:3.0
+FN:مهندس حمزه عباسی
+ORG:مهندس عمران
+TEL;TYPE=WORK,VOICE:+98-912-000-0000
+EMAIL;TYPE=INTERNET:hamza@example.com
+URL:https://saeidyr.github.io#hamza-card
+END:VCARD`;
+    try{
+      await navigator.clipboard.writeText(vcard);
+      copyBtn.textContent = '✅ کپی شد';
+      setTimeout(()=>copyBtn.textContent='📋 کپی اطلاعات',2500);
+    }catch(err){
+      alert('مرورگر شما از کپی خودکار پشتیبانی نمی‌کند.');
+    }
+  })
+
+  // download vCard file
+  const downloadBtn = document.getElementById('downloadVcard');
+  downloadBtn.addEventListener('click',(e)=>{
+    e.preventDefault();
+    const vcard = `BEGIN:VCARD
+VERSION:3.0
+FN:مهندس حمزه عباسی
+ORG:مهندس عمران
+TEL;TYPE=WORK,VOICE:+98-912-000-0000
+EMAIL;TYPE=INTERNET:hamza@example.com
+URL:https://saeidyr.github.io#hamza-card
+END:VCARD`;
+    const blob = new Blob([vcard],{type:'text/vcard'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'hamza-abasi.vcf';
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  })
+
+  // simple share (uses Web Share API if available)
+  const shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', async (e)=>{
+    e.preventDefault();
+    const shareData = {title:'کارت ویزیت سبز – مهندس حمزه', text:'مشاهده کارت ویزیت دیجیتال', url:'https://saeidyr.github.io#hamza-card'};
+    if(navigator.share){
+      try{ await navigator.share(shareData); }
+      catch(err){ console.log('share failed',err) }
+    }else{
+      // fallback: copy URL
+      try{ await navigator.clipboard.writeText(shareData.url); alert('لینک کارت کپی شد'); }
+      catch(e){ alert('امکان اشتراک‌گذاری وجود ندارد.'); }
+    }
+  })
+
+  // allow updating QR dynamically (example) -- if user wants to set phone/email replace below values
+  function updateQR(url){
+    const encoded = encodeURIComponent(url);
+    document.getElementById('qrImg').src = `https://chart.googleapis.com/chart?cht=qr&chs=220x220&chl=${encoded}`;
+  }
+
+  // example: when user changes profile links, call updateQR
+  // updateQR('https://saeidyr.github.io#hamza-card');
+
+</script>
+</body>
+</html>
